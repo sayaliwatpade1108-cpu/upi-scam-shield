@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UPI Scam Shield</title>
+  <meta name="description" content="On-device AI that checks UPI payments, messages, links, calls and screenshots for scams - works offline." />
+  <meta name="theme-color" content="#0b1d2e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&#128737;</span>
+      <div>
+        <h1>UPI Scam Shield</h1>
+        <small>On-device AI &middot; Fraud &amp; Scam Detection</small>
+      </div>
+    </div>
+    <div id="net" class="net checking" role="status" aria-live="polite">
+      <span class="dot"></span><span id="netText">Checking network&hellip;</span>
+    </div>
+  </header>
+
+  <div id="offlineBanner" class="banner" hidden>
+    <b>Offline mode ON</b> &mdash; no internet. Detection still works fully on your device. Voice-to-text and screenshot reading need internet.
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button data-view="quick" class="active">&#9889; Quick Scan</button>
+    <button data-view="txn">&#128179; Transaction</button>
+    <button data-view="voice">&#127908; Voice Call</button>
+    <button data-view="multi">&#129504; Multimodal</button>
+    <button data-view="help">&#128680; I was scammed</button>
+    <button data-view="history">&#128202; History</button>
+    <button data-view="about">&#8505; About</button>
+  </nav>
+
+  <main>
+    <!-- ================= QUICK SCAN ================= -->
+    <section id="view-quick" class="view active">
+      <div class="card">
+        <h2>Paste anything suspicious <span class="hi">&mdash; कुछ भी पेस्ट करें</span></h2>
+        <p class="muted">SMS, WhatsApp message, link, or a UPI ID. The AI finds the type automatically and answers in seconds.</p>
+        <textarea id="qInput" rows="5" placeholder="e.g. Dear customer your KYC is expired. Update now at http://sbi-kyc-update.xyz or account will be blocked"></textarea>
+        <div class="row">
+          <button class="primary" id="qScan">Scan now</button>
+          <button class="ghost" id="qClear">Clear</button>
+        </div>
+        <div class="chips" id="qSamples">
+          <span class="muted">Try:</span>
+          <button class="chip" data-s="Dear customer your KYC is expired. Update now at http://sbi-kyc-update.xyz or account will be blocked within 2 hours">Fake KYC SMS</button>
+          <button class="chip" data-s="Aapne lucky draw jeeta hai! Rs 25 lakh inaam paane ke liye abhi fee bheje aur apna OTP bataye">Hinglish lottery</button>
+          <button class="chip" data-s="Please approve the collect request of Rs 4999 on your UPI app and enter your UPI PIN to receive your refund">Collect-request trick</button>
+          <button class="chip" data-s="refund.support@okpay">Bait UPI ID</button>
+          <button class="chip" data-s="http://paytm-reward-claim.xyz/login">Fake Paytm link</button>
+          <button class="chip" data-s="Rs 450.00 debited from A/c XX4321 on 20-10-26 UPI Ref 6543210. Not you? Call your bank helpline">Genuine bank SMS</button>
+        </div>
+      </div>
+      <div id="qResult"></div>
+    </section>
+
+    <!-- ================= TRANSACTION ================= -->
+    <section id="view-txn" class="view">
+      <div class="card">
+        <h2>Transaction risk check <span class="hi">&mdash; भुगतान से पहले जांचें</span></h2>
+        <p class="muted">Uses the same 14 signals as our model (amount, behaviour, context, account). Add a scam message to see the combined risk.</p>
+        <div class="chips">
+          <span class="muted">Presets:</span>
+          <button class="chip" data-p="chai">Chai-shop payment</button>
+          <button class="chip" data-p="night">Rs 25,000 collect request, 2am</button>
+          <button class="chip" data-p="sms">Normal payment + KYC scam SMS</button>
+        </div>
+        <form id="txnForm" class="grid" autocomplete="off">
+          <label>Amount (Rs)<input type="number" id="t_amount" min="0" value="60" /></label>
+          <label>Your 30-day average (Rs)<input type="number" id="t_avg" min="1" value="800" /></label>
+          <label>Payments in last hour<input type="number" id="t_hr" min="0" value="0" /></label>
+          <label>Wrong PIN attempts<input type="number" id="t_pin" min="0" value="0" /></label>
+          <label>Hour of day (0-23)<input type="number" id="t_hour" min="0" max="23" value="12" /></label>
+          <label>Account age (days)<input type="number" id="t_age" min="0" value="900" /></label>
+          <label>Payment type
+            <select id="t_type">
+              <option value="merchant">Merchant (shop/QR)</option>
+              <option value="p2p">Person to person</option>
+              <option value="bill">Bill payment</option>
+              <option value="collect">Collect request</option>
+            </select>
+          </label>
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="t_new" /> New payee</label>
+            <label class="chk"><input type="checkbox" id="t_dev" /> New device</label>
+            <label class="chk"><input type="checkbox" id="t_loc" /> Location mismatch</label>
+          </div>
+          <label class="full">Related message you received (optional)
+            <textarea id="t_sms" rows="3" placeholder="Paste the SMS / WhatsApp text here to merge it into the risk score"></textarea>
+          </label>
+          <div class="full row"><button class="primary" type="submit">Check transaction</button></div>
+        </form>
+      </div>
+      <div id="tResult"></div>
+    </section>
+
+    <!-- ================= VOICE ================= -->
+    <section id="view-voice" class="view">
+      <div class="card">
+        <h2>Scam call &amp; AI voice-clone check <span class="hi">&mdash; कॉल स्कैम जांच</span></h2>
+        <p class="muted">Turn on the mic (speaker-phone) or type what the caller said. We analyse the <b>script</b> of the call for bank / police / "digital arrest" / family-emergency scams.</p>
+        <div class="row">
+          <select id="vLang" aria-label="Language">
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">हिन्दी</option>
+            <option value="mr-IN">मराठी</option>
+          </select>
+          <button class="primary" id="vMic">&#127908; Start listening</button>
+          <span id="vState" class="muted"></span>
+        </div>
+        <textarea id="vText" rows="5" placeholder="Transcript appears here. You can also type it. e.g. This is SBI manager, your account will be blocked. Stay on the line and install AnyDesk."></textarea>
+        <div class="row">
+          <button class="primary" id="vScan">Analyse call</button>
+          <button class="chip" id="vSample">Load sample call</button>
+        </div>
+        <details class="tip" open>
+          <summary>Is the voice a deepfake / AI clone? Do this 20-second test</summary>
+          <ol>
+            <li>Hang up and call the person back on their <b>saved number</b>.</li>
+            <li>Ask a question only the real person knows (family <b>safe word</b>).</li>
+            <li>Ask them to say something unexpected, or to switch to a video call.</li>
+            <li>Red flags: urgency, secrecy, new number, asks for UPI / gift cards / crypto.</li>
+          </ol>
+          <p class="muted">Honest note: a browser cannot reliably detect a cloned voice from sound alone, so this tool checks the call <i>behaviour</i> and gives you the verification test above.</p>
+        </details>
+      </div>
+      <div id="vResult"></div>
+    </section>
+
+    <!-- ================= MULTIMODAL ================= -->
+    <section id="view-multi" class="view">
+      <div class="card">
+        <h2>Multimodal scam check <span class="hi">&mdash; सब कुछ एक साथ</span></h2>
+        <p class="muted">Give whatever you have: message, screenshot, link, UPI ID, call transcript. The AI scores each one and fuses them into one verdict.</p>
+        <div class="grid">
+          <label class="full">Message text<textarea id="m_text" rows="3" placeholder="Message text (optional)"></textarea></label>
+          <label>Link<input type="text" id="m_link" placeholder="http://..." /></label>
+          <label>UPI ID<input type="text" id="m_upi" placeholder="name@bank" /></label>
+          <label class="full">Call transcript<textarea id="m_call" rows="2" placeholder="What the caller said (optional)"></textarea></label>
+          <label class="full">Screenshot / photo of the message
+            <input type="file" id="m_img" accept="image/*" />
+            <span class="muted" id="m_ocrState">Text is read from the image on your device (needs internet the first time to download the reader).</span>
+          </label>
+          <div class="full row"><button class="primary" id="mScan">Scan everything</button></div>
+        </div>
+      </div>
+      <div id="mResult"></div>
+    </section>
+
+    <!-- ================= HELP ================= -->
+    <section id="view-help" class="view">
+      <div class="card danger">
+        <h2>Already paid or shared OTP? <span class="hi">&mdash; पैसे चले गए?</span></h2>
+        <p>Act in the first hour. <b>Speed matters more than anything.</b> This page works offline.</p>
+        <div class="bigcall">
+          <div><span>National Cyber Crime Helpline</span><b>1930</b></div>
+          <div><span>Report online</span><b>cybercrime.gov.in</b></div>
+        </div>
+        <ol class="steps">
+          <li><b>Call 1930 now</b> (or report on cybercrime.gov.in). Give the UPI ID / transaction ID and time.</li>
+          <li><b>Call your bank's 24x7 helpline</b> (number on your card / passbook) and ask to block the UPI / card and flag the transaction.</li>
+          <li><b>Take screenshots</b> of the chat, number, UPI ID and payment confirmation. Do not delete anything.</li>
+          <li><b>Change your UPI PIN</b> and banking passwords. Uninstall any remote-access app (AnyDesk, TeamViewer, QuickSupport).</li>
+          <li>Tell your family. Scammers rely on shame and secrecy.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Complaint draft generator <span class="hi">&mdash; शिकायत तैयार करें</span></h3>
+        <p class="muted">Fill what you know. A ready-to-paste complaint is created offline and saved on this device.</p>
+        <div class="grid">
+          <label>Your name<input id="c_name" type="text" /></label>
+          <label>Amount lost (Rs)<input id="c_amt" type="number" min="0" /></label>
+          <label>Date &amp; time<input id="c_when" type="datetime-local" /></label>
+          <label>Scammer UPI ID / phone<input id="c_who" type="text" /></label>
+          <label>Transaction / UTR number<input id="c_utr" type="text" /></label>
+          <label>Your bank<input id="c_bank" type="text" /></label>
+          <label class="full">What happened<textarea id="c_what" rows="3" placeholder="Short story: how they contacted you, what they asked, what you did"></textarea></label>
+          <div class="full row">
+            <button class="primary" id="cMake">Create complaint text</button>
+            <button class="ghost" id="cCopy">Copy</button>
+          </div>
+          <label class="full">Draft<textarea id="c_out" rows="9" readonly></textarea></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <h2>Scan history &amp; dashboard</h2>
+        <div id="stats" class="stats"></div>
+        <div class="row">
+          <button class="ghost" id="hCsv">Download CSV</button>
+          <button class="ghost" id="hClear">Clear history</button>
+        </div>
+        <div class="tablewrap">
+          <table id="hTable">
+            <thead><tr><th>Time</th><th>Type</th><th>Input</th><th>Risk</th><th>Decision</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="muted">Stored only in this browser. Nothing is sent anywhere.</p>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="view-about" class="view">
+      <div class="card">
+        <h2>How it works</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Feature</th><th>AI technique</th><th>Works offline?</th></tr></thead>
+            <tbody>
+              <tr><td>Quick Scan (message / link / UPI ID)</td><td>Naive Bayes text model trained in the browser + India-specific scam rules + URL heuristics</td><td>Yes</td></tr>
+              <tr><td>Transaction check</td><td>Logistic risk model on 14 signals, merged with message risk (a scam message can only raise risk)</td><td>Yes</td></tr>
+              <tr><td>Voice call check</td><td>Speech-to-text, then scam-script analysis (bank/police/digital-arrest/family-emergency)</td><td>Analysis: yes. Mic transcription: needs internet</td></tr>
+              <tr><td>Multimodal fusion</td><td>OCR on screenshots + per-modality scores fused into one risk</td><td>Analysis: yes. First OCR download: needs internet</td></tr>
+              <tr><td>Network monitor</td><td>Real internet probe (not just "Wi-Fi connected") every 15 seconds</td><td>Yes</td></tr>
+              <tr><td>I was scammed</td><td>Offline emergency guide + complaint draft generator</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="modelInfo" class="muted"></p>
+        <h3>Limits (be honest in your presentation)</h3>
+        <ul>
+          <li>Training text and weights are demo-scale; they are not trained on real bank data.</li>
+          <li>Deepfake <i>audio</i> cannot be proven from sound alone in a browser; we check the call behaviour and give a verification test.</li>
+          <li>Scammers change tricks, so the model needs regular retraining with new real scam messages.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built for a college AI project &middot; On-device &middot; Your data never leaves your phone</footer>
+
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

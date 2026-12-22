@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPI Scam Shield — AI Fraud Protection</title>
+
+<style>
+:root {
+  --bg:#f3f7fc;
+  --card:#fff;
+  --ink:#172b4d;
+  --muted:#687992;
+  --blue:#1769e0;
+  --navy:#102846;
+  --line:#e2eaf4;
+  --red:#d92d45;
+  --amber:#b96b00;
+  --green:#16845b;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.5 Inter,Segoe UI,Arial,sans-serif;
+}
+
+header {
+  background:linear-gradient(120deg,#102846,#1769e0);
+  color:white;
+  padding:24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.brand {
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+.shield {
+  font-size:30px;
+  background:#ffffff20;
+  border-radius:12px;
+  padding:9px;
+}
+
+h1 { margin:0; font-size:25px; }
+header p { margin:3px 0 0; color:#dce9ff; }
+
+.status {
+  border:1px solid #ffffff55;
+  border-radius:30px;
+  padding:7px 12px;
+  font-size:13px;
+}
+
+nav {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  padding:12px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+nav button {
+  border:0;
+  background:transparent;
+  padding:10px 12px;
+  border-radius:9px;
+  color:#4b5f7b;
+  cursor:pointer;
+  font-weight:650;
+}
+
+nav button.active,
+nav button:hover {
+  background:#e8f1ff;
+  color:var(--blue);
+}
+
+main {
+  max-width:1300px;
+  margin:22px auto;
+  padding:0 16px 45px;
+}
+
+.view { display:none; }
+.view.active { display:block; }
+
+.heading { margin:4px 0 15px; }
+.heading h2 { margin:0; font-size:24px; }
+.heading p { margin:5px 0; color:var(--muted); }
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:16px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:19px;
+  box-shadow:0 5px 18px #16345b08;
+  min-width:0;
+}
+
+.card h3 { margin:0 0 8px; font-size:17px; }
+.metric { font-size:28px; font-weight:800; }
+.muted { color:var(--muted); font-size:13px; }
+
+.grid2 {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+
+.grid3 {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:650;
+  margin:9px 0 5px;
+}
+
+input,textarea,select {
+  font:inherit;
+  width:100%;
+  border:1px solid #cfdbea;
+  border-radius:9px;
+  padding:11px;
+  background:#fff;
+  color:var(--ink);
+  margin-top:5px;
+}
+
+textarea { resize:vertical; }
+input[type=file] { padding:8px; }
+input[type=checkbox] { width:auto; }
+
+button.action {
+  border:0;
+  border-radius:9px;
+  background:var(--blue);
+  color:#fff;
+  padding:10px 14px;
+  font-weight:700;
+  cursor:pointer;
+  margin:8px 5px 0 0;
+}
+
+button.secondary {
+  background:#eaf2ff;
+  color:#1559bb;
+}
+
+button.danger {
+  background:#fff0f1;
+  color:#b42335;
+  border:1px solid #ffd3d8;
+}
+
+.result {
+  margin-top:13px;
+  padding:14px;
+  border-radius:12px;
+  background:#f4f8ff;
+  border:1px solid #dce9fc;
+}
+
+.risk { font-size:22px; font-weight:800; }
+.low { color:var(--green); }
+.medium { color:var(--amber); }
+.high { color:var(--red); }
+
+.pill {
+  display:inline-block;
+  border-radius:30px;
+  padding:4px 9px;
+  background:#edf3fc;
+  font-size:12px;
+  font-weight:700;
+  margin:3px;
+}
+
+.bar {
+  height:9px;
+  background:#e8edf5;
+  border-radius:10px;
+  overflow:hidden;
+  margin:9px 0;
+}
+
+.bar span {
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#f6c453,#e34d59);
+}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:13px;
+}
+
+th,td {
+  text-align:left;
+  border-bottom:1px solid var(--line);
+  padding:10px 8px;
+}
+
+th { background:#f6f9fd; }
+.tablewrap { overflow:auto; }
+
+.note {
+  border-left:4px solid #e8a23c;
+  padding:10px 12px;
+  background:#fff9eb;
+  border-radius:7px;
+  font-size:13px;
+  margin-top:12px;
+}
+
+.graph {
+  min-height:210px;
+  background:#f8fbff;
+  border:1px dashed #b9cce5;
+  border-radius:12px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.node {
+  padding:13px 12px;
+  border:2px solid #9dbce7;
+  border-radius:50%;
+  background:#fff;
+  text-align:center;
+  font-size:12px;
+  min-width:85px;
+}
+
+.node.bad {
+  border-color:#e56a77;
+  background:#fff3f4;
+}
+
+.node.good {
+  border-color:#4aa88a;
+  background:#effbf5;
+}
+
+.line { color:#8295ad; font-weight:800; }
+
+.chat {
+  height:230px;
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+  background:#f9fbff;
+}
+
+.bubble {
+  padding:9px 12px;
+  border-radius:12px;
+  margin:7px 0;
+  max-width:90%;
+  background:#e8f1ff;
+}
+
+.foot {
+  color:var(--muted);
+  text-align:center;
+  padding:22px;
+  font-size:12px;
+}
+
+@media(max-width:850px) {
+  .cards,.grid3 {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:580px) {
+  .cards,.grid2,.grid3 { grid-template-columns:1fr; }
+  h1 { font-size:21px; }
+  nav { position:static; }
+  nav button { padding:8px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="shield">🛡️</div>
+    <div>
+      <h1>UPI Scam Shield</h1>
+      <p>Fraud Detection • Explainable Risk • Emergency Guidance</p>
+    </div>
+  </div>
+  <div class="status" id="network">● Checking connection…</div>
+</header>
+
+<nav id="nav">
+  <button class="active" data-view="home">Overview</button>
+  <button data-view="qr">Fake QR Detector</button>
+  <button data-view="voice">Deepfake Voice</button>
+  <button data-view="xai">XAI Dashboard</button>
+  <button data-view="behaviour">Behaviour & Mule</button>
+  <button data-view="assistant">Scam Assistant</button>
+  <button data-view="screenshot">Payment Screenshot</button>
+  <button data-view="emergency">Emergency Mode</button>
+  <button data-view="models">Model Comparison</button>
+  <button data-view="simulator">Attack Simulator</button>
+</nav>
+
+<main>
+
+<!-- OVERVIEW -->
+<section class="view active" id="home">
+  <div class="heading">
+    <h2>Security Overview</h2>
+    <p>Understand suspicious messages, payment behaviour and scam indicators.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="muted">Scans in this session</div>
+      <div class="metric" id="scanCount">0</div>
+      <p class="muted">Local demo counter</p>
+    </div>
+
+    <div class="card">
+      <div class="muted">High-risk alerts</div>
+      <div class="metric high" id="highCount">0</div>
+      <p class="muted">Based on demo rules</p>
+    </div>
+
+    <div class="card">
+      <div class="muted">Connection</div>
+      <div class="metric" id="netMetric">—</div>
+      <p class="muted">Browser connection status</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Quick Scam Scan</h3>
+      <p class="muted">Paste a message, URL or UPI ID.</p>
+
+      <textarea id="quickText" rows="4"
+        placeholder="Example: Your account will be blocked. Share OTP immediately..."></textarea>
+
+      <button class="action" onclick="quickScan()">Scan Input</button>
+      <button class="action secondary" onclick="sampleQuick()">Load Sample</button>
+
+      <div id="quickResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>Safety Checklist</h3>
+      <p>✓ Never share your UPI PIN or OTP.</p>
+      <p>✓ You do not need a UPI PIN to receive money.</p>
+      <p>✓ Verify the recipient name before paying.</p>
+      <p>✓ Call people back using a trusted saved number.</p>
+      <p>✓ Never install remote-access apps at a caller's request.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    Educational prototype only. The scores are not proof that a payment,
+    voice, QR code, screenshot or account is genuine.
+  </div>
+</section>
+
+<!-- QR DETECTOR -->
+<section class="view" id="qr">
+  <div class="heading">
+    <h2>AI Fake QR Code Detector</h2>
+    <p>Upload a QR image and enter its decoded payment text or UPI ID.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>QR Scan Input</h3>
+
+      <label>QR Image
+        <input type="file" id="qrFile" accept="image/*">
+      </label>
+
+      <img id="qrPreview" alt=""
+        style="display:none;max-width:180px;max-height:180px;margin-top:10px;border-radius:10px">
+
+      <label>Decoded QR Content / UPI Link
+        <textarea id="qrText" rows="3"
+          placeholder="upi://pay?pa=merchant@bank&pn=Merchant"></textarea>
+      </label>
+
+      <label>
+        <input type="checkbox" id="qrMismatch">
+        Merchant name does not match the UPI app
+      </label>
+
+      <button class="action" onclick="scanQR()">Check QR</button>
+      <div id="qrResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>What to Verify</h3>
+      <ul>
+        <li>Recipient name inside your official UPI app.</li>
+        <li>Unexpected collect requests or PIN requests.</li>
+        <li>Suspicious links and mismatched merchant details.</li>
+        <li>Never pay based only on a sticker or screenshot.</li>
+      </ul>
+
+      <div class="note">
+        This demo does not decode QR pixels automatically.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEEPFAKE VOICE -->
+<section class="view" id="voice">
+  <div class="heading">
+    <h2>AI Deepfake Voice Detection</h2>
+    <p>Check a call transcript for suspicious pressure tactics.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Call Analysis</h3>
+
+      <label>Call Transcript
+        <textarea id="voiceText" rows="6"
+          placeholder="Your son is in trouble. Send money now..."></textarea>
+      </label>
+
+      <label>Optional Audio File
+        <input id="voiceFile" type="file" accept="audio/*">
+      </label>
+
+      <button class="action" onclick="scanVoice()">Analyse Call</button>
+      <div id="voiceResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>Safe Verification</h3>
+      <ol>
+        <li>End the call calmly.</li>
+        <li>Call back using a saved number.</li>
+        <li>Ask a question only the real person knows.</li>
+        <li>Never send money based on voice alone.</li>
+      </ol>
+
+      <div class="note">
+        This demo checks transcript text only. It does not scientifically
+        classify audio as deepfake.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLAINABLE AI -->
+<section class="view" id="xai">
+  <div class="heading">
+    <h2>Explainable AI (XAI) Dashboard</h2>
+    <p>See which transaction signals increase the demo risk score.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Transaction Signals</h3>
+
+      <label>Amount (₹)
+        <input type="number" id="xAmount" value="25000" min="0">
+      </label>
+
+      <label>Usual Average Amount (₹)
+        <input type="number" id="xAvg" value="800" min="1">
+      </label>
+
+      <label>Payments in Last Hour
+        <input type="number" id="xCount" value="7" min="0">
+      </label>
+
+      <label>Transaction Hour (0–23)
+        <input type="number" id="xHour" value="2" min="0" max="23">
+      </label>
+
+      <label>
+        <input type="checkbox" id="xNew" checked> New Payee
+      </label>
+
+      <label>
+        <input type="checkbox" id="xCollect" checked> Collect Request
+      </label>
+
+      <button class="action" onclick="explainRisk()">Explain Risk</button>
+    </div>
+
+    <div class="card">
+      <h3>Risk Explanation</h3>
+      <div id="xaiResult">
+        <p class="muted">Run the explanation to see signal contributions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEHAVIOUR AND MULE DETECTION -->
+<section class="view" id="behaviour">
+  <div class="heading">
+    <h2>Behaviour-Based Fraud & Mule Account Detection</h2>
+    <p>Inspect unusual transaction behaviour and a sample account network.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Behaviour Check</h3>
+
+      <label>Transactions in Last Hour
+        <input id="bCount" type="number" value="9" min="0">
+      </label>
+
+      <label>Usual Transactions per Hour
+        <input id="bUsual" type="number" value="1" min="0">
+      </label>
+
+      <label>New Payee?
+        <select id="bNew">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </label>
+
+      <label>Rapid In-and-Out Transfers?
+        <select id="bFlow">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </label>
+
+      <label>Account Age (Days)
+        <input id="bAge" type="number" value="12" min="0">
+      </label>
+
+      <button class="action" onclick="behaviourCheck()">Assess Behaviour</button>
+      <div id="behaviourResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>Illustrative Fraud Network</h3>
+      <p class="muted">Example only — not real accounts or bank data.</p>
+
+      <div class="graph">
+        <div class="node bad">Source<br>Account A</div>
+        <div class="line">→</div>
+        <div class="node bad">Mule<br>Account B</div>
+        <div class="line">→</div>
+        <div class="node bad">Mule<br>Account C</div>
+        <div class="line">→</div>
+        <div class="node good">Cash-out<br>Destination</div>
+      </div>
+
+      <p class="muted">
+        Repeated transfers, rapid pass-through and unusual account links
+        may require investigation. They are not proof of fraud.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MULTILINGUAL ASSISTANT -->
+<section class="view" id="assistant">
+  <div class="heading">
+    <h2>Multilingual AI Scam Assistant</h2>
+    <p>Get basic scam-safety guidance in English, Hindi or Marathi.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Ask the Assistant</h3>
+
+      <label>Language
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option>
+        </select>
+      </label>
+
+      <label>Your Question
+        <textarea id="askText" rows="3"
+          placeholder="Someone is asking for my UPI PIN. What should I do?"></textarea>
+      </label>
+
+      <button class="action" onclick="askAssistant()">Get Guidance</button>
+      <div id="assistantResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>Common Questions</h3>
+
+      <button class="action secondary"
+        onclick="setAsk('Someone is asking for my OTP')">OTP Request</button>
+
+      <button class="action secondary"
+        onclick="setAsk('I scanned a suspicious QR code')">Suspicious QR</button>
+
+      <button class="action secondary"
+        onclick="setAsk('I already sent money to a scammer')">Money Already Sent</button>
+
+      <div class="note">
+        In India, report suspected cyber financial fraud immediately via
+        1930 and the official cybercrime portal.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAKE SCREENSHOT DETECTOR -->
+<section class="view" id="screenshot">
+  <div class="heading">
+    <h2>Fake Payment Screenshot Detector</h2>
+    <p>Check visible payment details for simple inconsistencies.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Screenshot Review</h3>
+
+      <label>Payment Screenshot
+        <input type="file" id="shotFile" accept="image/*">
+      </label>
+
+      <img id="shotPreview" alt=""
+        style="display:none;max-width:100%;max-height:240px;margin-top:10px;border-radius:10px">
+
+      <label>Claimed Amount (₹)
+        <input type="number" id="sAmount" value="999" min="0">
+      </label>
+
+      <label>Transaction / Reference ID
+        <input id="sRef" placeholder="e.g. 123456789012">
+      </label>
+
+      <label>Recipient Name / UPI ID
+        <input id="sRecipient" placeholder="merchant@upi">
+      </label>
+
+      <label>
+        <input type="checkbox" id="sUrgent">
+        Sender is pressuring me to release goods immediately
+      </label>
+
+      <button class="action" onclick="checkScreenshot()">Check Screenshot</button>
+      <div id="shotResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>Best Verification Method</h3>
+      <p>
+        Do not trust a screenshot as proof of payment. Open your own bank
+        or UPI app and confirm the credit in your transaction history.
+      </p>
+
+      <div class="note">
+        This demo does not use OCR or verify transactions with a bank.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY MODE -->
+<section class="view" id="emergency">
+  <div class="heading">
+    <h2>One-Tap Scam Emergency Mode</h2>
+    <p>If you suspect a scam, follow these steps immediately.</p>
+  </div>
+
+  <div class="card">
+    <h3 class="high">🚨 Emergency Checklist</h3>
+
+    <ol>
+      <li><b>Call 1930</b> in India as soon as possible.</li>
+      <li>Visit <b>cybercrime.gov.in</b> to submit a report.</li>
+      <li>Contact your bank through its official channel.</li>
+      <li>Save transaction IDs, UPI IDs, phone numbers and messages.</li>
+      <li>If you shared credentials, secure your account immediately.</li>
+      <li>Remove remote-access apps installed at a caller's request.</li>
+    </ol>
+
+    <button class="action" onclick="copyEmergency()">Copy Emergency Checklist</button>
+
+    <button class="action secondary"
+      onclick="window.open('https://cybercrime.gov.in/','_blank')">
+      Open Cybercrime Portal
+    </button>
+
+    <div id="emergencyResult"></div>
+
+    <div class="note">
+      Never share your UPI PIN or OTP with anyone claiming to be from a bank
+      or police department.
+    </div>
+  </div>
+</section>
+
+<!-- MODEL COMPARISON -->
+<section class="view" id="models">
+  <div class="heading">
+    <h2>AI Model Comparison Dashboard</h2>
+    <p>Sample interface for comparing fraud-detection models.</p>
+  </div>
+
+  <div class="card">
+    <h3>Sample Metrics — Replace with Actual Test Results</h3>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1 Score</th>
+            <th>ROC-AUC</th>
+            <th>Typical Role</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Logistic Regression</td>
+            <td>0.86</td>
+            <td>0.72</td>
+            <td>0.78</td>
+            <td>0.89</td>
+            <td>Baseline</td>
+          </tr>
+
+          <tr>
+            <td>Random Forest</td>
+            <td>0.91</td>
+            <td>0.84</td>
+            <td>0.87</td>
+            <td>0.94</td>
+            <td>Transaction Behaviour</td>
+          </tr>
+
+          <tr>
+            <td>Gradient Boosting</td>
+            <td>0.93</td>
+            <td>0.88</td>
+            <td>0.90</td>
+            <td>0.96</td>
+            <td>Complex Patterns</td>
+          </tr>
+
+          <tr>
+            <td>Isolation Forest</td>
+            <td>0.68</td>
+            <td>0.77</td>
+            <td>0.72</td>
+            <td>—</td>
+            <td>Anomaly Detection</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      These metrics are placeholders for demonstrating the dashboard.
+      They are not measured results from a trained model.
+    </div>
+  </div>
+</section>
+
+<!-- ATTACK SIMULATOR -->
+<section class="view" id="simulator">
+  <div class="heading">
+    <h2>Live Fraud Attack Simulator</h2>
+    <p>Generate safe synthetic events to demonstrate fraud alerts.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Scenario Controls</h3>
+
+      <label>Scenario
+        <select id="scenario">
+          <option value="phishing">Phishing / Fake KYC SMS</option>
+          <option value="collect">UPI Collect Request</option>
+          <option value="mule">Mule Account Transfer Chain</option>
+          <option value="deepfake">AI Voice / Family Emergency</option>
+          <option value="normal">Normal Merchant Payment</option>
+        </select>
+      </label>
+
+      <label>Simulation Speed
+        <select id="simSpeed">
+          <option value="1">Slow — 1 Event</option>
+          <option value="3">Medium — 3 Events</option>
+          <option value="5">Fast — 5 Events</option>
+        </select>
+      </label>
+
+      <button class="action" onclick="runSimulation()">Run Simulation</button>
+      <button class="action secondary" onclick="clearSimulation()">Clear</button>
+    </div>
+
+    <div class="card">
+      <h3>Live Event Feed</h3>
+      <div id="simFeed" class="chat" aria-live="polite">
+        <div class="muted">Simulation events will appear here.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="foot">
+  UPI Scam Shield • Local Educational Prototype • Scores are advisory
+</div>
+
+<script>
+let scans = 0;
+let high = 0;
+
+const $ = id => document.getElementById(id);
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function riskBox(score, title, details) {
+  let level = score >= 65 ? 'high' : score >= 35 ? 'medium' : 'low';
+  let label = score >= 65 ? 'HIGH RISK' : score >= 35 ? 'REVIEW' : 'LOWER RISK';
+
+  if (score >= 65) high++;
+
+  scans++;
+  $('scanCount').textContent = scans;
+  $('highCount').textContent = high;
+
+  return `
+    <div class="result">
+      <div class="risk ${level}">${label} · ${score}/100</div>
+      <div class="bar"><span style="width:${score}%"></span></div>
+      <b>${esc(title)}</b>
+      <p>${details}</p>
+      <small class="muted">Demo score — not a verified AI prediction.</small>
+    </div>`;
+}
+
+function scanText(t) {
+  let s = 0;
+  let why = [];
+
+  let patterns = [
+    [/otp|upi pin|share.*pin|cvv/i, 28, 'Requests secret PIN/OTP details'],
+    [/urgent|immediately|within \d+ hours|blocked|suspend/i, 15, 'Urgency or account-threat language'],
+    [/kyc|refund|prize|lottery|reward|claim/i, 15, 'Common bait wording'],
+    [/bit\.ly|tinyurl|\.xyz|\.top|\.click|http:\/\//i, 25, 'Suspicious or unencrypted link pattern'],
+    [/anydesk|teamviewer|screen share|remote access/i, 25, 'Remote-access request'],
+    [/collect request|approve.*request|receive.*pin/i, 20, 'Potential payment-request trick'],
+    [/police|digital arrest|customs officer/i, 20, 'Impersonation / digital-arrest language']
+  ];
+
+  for (let [re, n, msg] of patterns) {
+    if (re.test(t)) {
+      s += n;
+      why.push(msg);
+    }
+  }
+
+  if (/@(?:okaxis|oksbi|okhdfcbank|okicici)\b/i.test(t)) {
+    why.push('UPI handle format detected; this does not prove legitimacy');
+  }
+
+  return {
+    score:Math.min(100,s),
+    why:why.length ? why : ['No obvious demo rule matched; this does not guarantee safety']
+  };
+}
+
+function quickScan() {
+  let t = $('quickText').value.trim();
+
+  if (!t) {
+    $('quickResult').innerHTML =
+      '<div class="result">Please enter a message, URL or UPI ID.</div>';
+    return;
+  }
+
+  let r = scanText(t);
+
+  $('quickResult').innerHTML =
+    riskBox(r.score, 'Quick Scan Explanation', r.why.map(esc).join('<br>'));
+}
+
+function sampleQuick() {
+  $('quickText').value =
+    'Your KYC will be blocked today. Click http://bank-kyc-update.xyz and share your OTP immediately.';
+  quickScan();
+}
+
+/* Navigation */
+document.querySelectorAll('nav button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
+
+    b.classList.add('active');
+    $(b.dataset.view).classList.add('active');
+  });
+});
+
+/* Image preview */
+function preview(fileId, imgId) {
+  $(fileId).addEventListener('change', e => {
+    let f = e.target.files[0];
+
+    if (f && f.type.startsWith('image/')) {
+      let u = URL.createObjectURL(f);
+      $(imgId).src = u;
+      $(imgId).style.display = 'block';
+    }
+  });
+}
+
+preview('qrFile', 'qrPreview');
+preview('shotFile', 'shotPreview');
+
+/* QR check */
+function scanQR() {
+  let t = $('qrText').value.trim();
+  let r = scanText(t);
+  let extra = [];
+
+  if (!t) extra.push('No decoded QR content entered');
+
+  if ($('qrMismatch').checked) {
+    r.score = Math.min(100, r.score + 40);
+    extra.push('Recipient name mismatch selected');
+  }
+
+  if (!/upi:\/\/pay|@[\w.-]+/i.test(t) && t) {
+    extra.push('Could not recognise a typical UPI payment URI or UPI ID');
+  }
+
+  let score = Math.max(r.score, $('qrMismatch').checked ? 65 : 0);
+
+  $('qrResult').innerHTML = riskBox(
+    score,
+    'QR Content Review',
+    [...r.why, ...extra].map(esc).join('<br>')
+  );
+}
+
+/* Voice transcript check */
+function scanVoice() {
+  let t = $('voiceText').value.trim();
+
+  if (!t) {
+    $('voiceResult').innerHTML =
+      '<div class="result">Enter a call transcript first.</div>';
+    return;
+  }
+
+  let r = scanText(t);
+
+  $('voiceResult').innerHTML =
+    riskBox(
+      r.score,
+      'Call-Script Risk',
+      r.why.map(esc).join('<br>') +
+      '<br>Voice authenticity is not determined.'
+    ) +
+    '<p class="muted">Hang up and call a saved trusted number.</p>';
+}
+
+/* Explainable risk */
+function explainRisk() {
+  let amount = +$('xAmount').value;
+  let avg = Math.max(1, +$('xAvg').value);
+  let count = +$('xCount').value;
+  let hour = +$('xHour').value;
+
+  let signals = [
+    [
+      'Unusually high amount',
+      amount > avg * 5 ? 25 : amount > avg * 2 ? 12 : 0,
+      `${amount} compared with average ${avg}`
+    ],
+    [
+      'Many payments in one hour',
+      count >= 6 ? 20 : count >= 3 ? 10 : 0,
+      `${count} payments in last hour`
+    ],
+    [
+      'Late-night activity',
+      hour <= 5 || hour >= 23 ? 15 : 0,
+      `Transaction hour ${hour}`
+    ],
+    [
+      'New payee',
+      $('xNew').checked ? 20 : 0,
+      'Payee is marked as new'
+    ],
+    [
+      'Collect request',
+      $('xCollect').checked ? 25 : 0,
+      'Payment request requires extra caution'
+    ]
+  ];
+
+  let score = Math.min(100, signals.reduce((a, s) => a + s[1], 0));
+
+  $('xaiResult').innerHTML = riskBox(
+    score,
+    'Transparent Signal Breakdown',
+    signals.map(s => `
+      <div>
+        <b>${esc(s[0])}</b>
+        <span class="${s[1] ? 'high' : 'low'}">+${s[1]} points</span><br>
+        <span class="muted">${esc(s[2])}</span>
+      </div>
+      <hr>
+    `).join('')
+  );
+}
+
+/* Behaviour and mule account indicators */
+function behaviourCheck() {
+  let n = +$('bCount').value;
+  let u = +$('bUsual').value;
+  let age = +$('bAge').value;
+
+  let s = 0;
+  let why = [];
+
+  if (n > Math.max(3, u * 3)) {
+    s += 25;
+    why.push('Transaction rate is much higher than usual');
+  }
+
+  if ($('bNew').value === 'yes') {
+    s += 15;
+    why.push('New payee');
+  }
+
+  if ($('bFlow').value === 'yes') {
+    s += 30;
+    why.push('Rapid in-and-out transfers');
+  }
+
+  if (age < 30) {
+    s += 15;
+    why.push('Recently created account');
+  }
+
+  if (n >= 10) {
+    s += 15;
+    why.push('High transaction burst');
+  }
+
+  $('behaviourResult').innerHTML =
+    riskBox(
+      Math.min(100, s),
+      'Behaviour / Mule-Account Indicators',
+      why.length
+        ? why.map(esc).join('<br>')
+        : 'No selected behaviour rule triggered. This does not prove an account is safe.'
+    ) +
+    '<p class="muted">Account-level flags require investigation and evidence.</p>';
+}
+
+/* Multilingual assistant */
+function setAsk(s) {
+  $('askText').value = s;
+}
+
+function askAssistant() {
+  let q = $('askText').value.toLowerCase();
+  let l = $('lang').value;
+
+  let answer =
+    'Never share your UPI PIN or OTP. Stop the payment, verify using the official bank app or a saved number, and do not click suspicious links.';
+
+  if (/already|sent money|paid|scammed|transfer/.test(q)) {
+    answer =
+      'Call 1930 immediately in India, report at cybercrime.gov.in, and contact your bank through its official channel. Keep transaction IDs and messages.';
+  } else if (/qr/.test(q)) {
+    answer =
+      'Do not pay yet. Verify the recipient name and amount inside your trusted UPI app. Entering your PIN authorises a payment.';
+  } else if (/voice|call|son|daughter|family/.test(q)) {
+    answer =
+      'End the call and call the person back using a number you already saved. Verify the story before sending money.';
+  } else if (/otp|pin/.test(q)) {
+    answer =
+      'Do not share your OTP or UPI PIN. A UPI PIN is used to authorise a payment, not to receive money.';
+  }
+
+  if (l === 'hi') {
+    answer = /1930/.test(answer)
+      ? 'भारत में तुरंत 1930 पर कॉल करें, cybercrime.gov.in पर शिकायत करें और अपने बैंक से आधिकारिक माध्यम से संपर्क करें। ट्रांज़ैक्शन ID और संदेश सुरक्षित रखें।'
+      : 'अपना UPI PIN या OTP किसी के साथ साझा न करें। भुगतान रोकें, बैंक के आधिकारिक ऐप से पुष्टि करें और संदिग्ध लिंक न खोलें।';
+  }
+
+  if (l === 'mr') {
+    answer = /1930/.test(answer)
+      ? 'भारतात त्वरित 1930 वर कॉल करा, cybercrime.gov.in वर तक्रार नोंदवा आणि बँकेशी अधिकृत माध्यमातून संपर्क साधा. व्यवहाराची माहिती व संदेश जतन करा.'
+      : 'तुमचा UPI PIN किंवा OTP कोणालाही सांगू नका. पेमेंट थांबवा, बँकेच्या अधिकृत अॅपवरून खात्री करा आणि संशयास्पद लिंक उघडू नका.';
+  }
+
+  $('assistantResult').innerHTML =
+    '<div class="result">' + esc(answer) + '</div>';
+}
+
+/* Payment screenshot consistency check */
+function checkScreenshot() {
+  let s = 0;
+  let why = [];
+
+  let ref = $('sRef').value.trim();
+  let rec = $('sRecipient').value.trim();
+
+  if (!ref || ref.length < 8) {
+    s += 25;
+    why.push('Reference ID missing or unusually short');
+  }
+
+  if (!rec || !/@|merchant|shop/i.test(rec)) {
+    s += 15;
+    why.push('Recipient details are missing or unclear');
+  }
+
+  if ($('sUrgent').checked) {
+    s += 30;
+    why.push('Pressure to release goods immediately');
+  }
+
+  if (+$('sAmount').value <= 0) {
+    s += 20;
+    why.push('Invalid or missing amount');
+  }
+
+  if (!why.length) {
+    why.push('No selected inconsistency rule triggered; screenshot can still be forged');
+  }
+
+  $('shotResult').innerHTML = riskBox(
+    Math.min(100, s),
+    'Screenshot Consistency Check',
+    why.map(esc).join('<br>')
+  );
+}
+
+/* Emergency checklist */
+function copyEmergency() {
+  let t =
+    'UPI scam emergency checklist: 1) Call 1930 in India immediately. 2) Report at cybercrime.gov.in. 3) Contact your bank through official channels. 4) Save UTR, UPI ID, phone, chats and screenshots. 5) Secure your account and credentials.';
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(t)
+      .then(() => $('emergencyResult').textContent = 'Checklist copied.')
+      .catch(() => $('emergencyResult').textContent = t);
+  } else {
+    $('emergencyResult').textContent = t;
+  }
+}
+
+/* Synthetic attack simulator */
+let events = [];
+
+function runSimulation() {
+  let scenario = $('scenario').value;
+  let n = +$('simSpeed').value;
+
+  let names = {
+    phishing: [
+      'Suspicious KYC message received',
+      'Lookalike link detected',
+      'Urgency and credential request flagged'
+    ],
+    collect: [
+      'Unexpected collect request detected',
+      'Request asks user to approve payment',
+      'PIN request warning displayed'
+    ],
+    mule: [
+      'Synthetic source transfer created',
+      'Rapid pass-through to mule node flagged',
+      'Network link pattern marked for review'
+    ],
+    deepfake: [
+      'Emergency voice claim reported',
+      'Urgency and secrecy language flagged',
+      'Callback verification recommended'
+    ],
+    normal: [
+      'Small merchant payment entered',
+      'No selected high-risk rule triggered',
+      'Recipient verification reminder shown'
+    ]
+  };
+
+  let feed = $('simFeed');
+
+  if (feed.querySelector('.muted')) {
+    feed.innerHTML = '';
+  }
+
+  for (let i = 0; i < n; i++) {
+    let arr = names[scenario];
+    let msg = arr[events.length % arr.length];
+
+    events.push(msg);
+
+    let risk = scenario === 'normal'
+      ? 'LOW'
+      : i === n - 1 ? 'HIGH' : 'REVIEW';
+
+    feed.innerHTML += `
+      <div class="bubble">
+        <b>${new Date().toLocaleTimeString()}</b> · ${esc(msg)}<br>
+        <span class="pill">${risk}</span>
+      </div>`;
+  }
+
+  feed.scrollTop = feed.scrollHeight;
+}
+
+function clearSimulation() {
+  events = [];
+  $('simFeed').innerHTML =
+    '<div class="muted">Simulation events will appear here.</div>';
+}
+
+/* Internet connection status */
+function updateNetwork() {
+  let on = navigator.onLine;
+
+  $('network').textContent = on
+    ? '● Browser reports online'
+    : '● Offline mode';
+
+  $('netMetric').textContent = on ? 'Online' : 'Offline';
+  $('netMetric').className = 'metric ' + (on ? 'low' : 'high');
+}
+
+window.addEventListener('online', updateNetwork);
+window.addEventListener('offline', updateNetwork);
+updateNetwork();
+</script>
+
+</body>
+</html>

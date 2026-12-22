@@ -1,0 +1,9 @@
+{
+  "name": "UPI Scam Shield",
+  "short_name": "ScamShield",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1d2e",
+  "theme_color": "#0b1d2e",
+  "description": "On-device AI for UPI fraud and scam detection - works offline"
+}
